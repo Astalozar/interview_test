@@ -5,7 +5,7 @@ RUN mvn dependency:go-offline
 COPY src ./src
 RUN mvn clean package -DskipTests
 
-FROM openjdk:11-jre-slim
+FROM eclipse-temurin:17-jre
 WORKDIR /app
 COPY --from=builder /app/target/interview-api-1.0.0.jar .
 EXPOSE 8080
